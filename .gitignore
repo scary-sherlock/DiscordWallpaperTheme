@@ -1,0 +1,10 @@
+.env
+.env.*
+*.log
+*.tmp
+vencord_wall.jpg
+wallpaper-colors.css
+Thumbs.db
+.DS_Store
+__pycache__/
+.venv/

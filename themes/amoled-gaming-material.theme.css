@@ -1,0 +1,1747 @@
+/**
+ * @name AMOLED Gaming Material You
+ * @description Super AMOLED pure-black + M3 Expressive Bento layout + dynamic wallpaper colors + refined gaming neon glow. Supports Visual Refresh & Classic Discord. Requires wallpaper-colors.css
+ * @author Muse Spark (Refined v3)
+ * @version 3.0.0
+ * @invite none
+ */
+
+/* ============================================================
+   IMPORTS - Must be first in file.
+   Resolves via Vencord's vencord:///themes/ handler.
+============================================================ */
+@import url("wallpaper-colors.css");
+
+/* ============================================================
+   0. FALLBACK PALETTE + USER CONFIG + M3 COLOR-MIX ENGINE
+   :where(:root) has 0 specificity so wallpaper-colors.css wins.
+============================================================ */
+:where(:root) {
+  /* Fallback - Neon gaming violet / cyan / pink */
+  --wall-primary: #7C4DFF;
+  --wall-primary-rgb: 124, 77, 255;
+  --wall-on-primary: #FFFFFF;
+  --wall-primary-container: #2A1A5E;
+  --wall-on-primary-container: #E6DCFF;
+
+  --wall-secondary: #00E5FF;
+  --wall-secondary-rgb: 0, 229, 255;
+  --wall-on-secondary: #001418;
+  --wall-secondary-container: #00363D;
+  --wall-on-secondary-container: #C4F7FF;
+
+  --wall-tertiary: #FF4081;
+  --wall-tertiary-rgb: 255, 64, 129;
+  --wall-on-tertiary: #FFFFFF;
+  --wall-tertiary-container: #5C1030;
+  --wall-on-tertiary-container: #FFD6E5;
+
+  --wall-surface: #000000;
+  --wall-surface-variant: #111111;
+  --wall-on-surface: #F0F0F5;
+  --wall-on-surface-variant: #C6C6D4;
+  --wall-outline: #3A3A44;
+  --wall-outline-variant: #232329;
+
+  --wall-error: #FF5252;
+  --wall-error-rgb: 255, 82, 82;
+  --wall-on-error: #FFFFFF;
+  --wall-positive: #00E676;
+  --wall-on-positive: #001A0C;
+  --wall-warning: #FFD740;
+}
+
+:root {
+  /* --- Quick Customization --- */
+  --m3-gap: 8px;
+  --m3-blur: 22px;
+  --m3-rgb-line-height: 3px;
+  /* Set to 0px to disable top RGB bar */
+  --m3-spotlight-opacity: 16%;
+  /* Subtle ambient glow at top of chat/sidebar */
+
+  /* --- M3 Tonal Surface Hierarchy (True AMOLED + Expressive Wallpaper Tint) --- */
+  --m3-amoled: #000000;
+  --m3-surface-1: color-mix(in srgb, var(--wall-primary) 6%, #060609);
+  --m3-surface-2: color-mix(in srgb, var(--wall-primary) 10%, #0B0B10);
+  --m3-surface-3: color-mix(in srgb, var(--wall-primary) 15%, #111118);
+  --m3-surface-4: color-mix(in srgb, var(--wall-primary) 21%, #171722);
+  --m3-glass: color-mix(in srgb, var(--m3-surface-2) 82%, transparent);
+  --m3-glass-heavy: color-mix(in srgb, var(--m3-surface-1) 90%, transparent);
+
+  /* --- Wallpaper-Harmonized Typography (Reduces OLED Halation) --- */
+  --m3-text-bright: color-mix(in srgb, var(--wall-primary) 5%, #FFFFFF);
+  --m3-text-normal: color-mix(in srgb, var(--wall-primary) 6%, #EBEBF2);
+  --m3-text-secondary: color-mix(in srgb, var(--wall-primary) 12%, #B8B8C8);
+  --m3-text-muted: color-mix(in srgb, var(--wall-primary) 14%, #858599);
+  --m3-text-faint: color-mix(in srgb, var(--wall-primary) 12%, #565666);
+
+  /* --- Safe Dynamic Alpha Mixes --- */
+  --m3-primary-06: color-mix(in srgb, var(--wall-primary) 8%, transparent);
+  --m3-primary-10: color-mix(in srgb, var(--wall-primary) 13%, transparent);
+  --m3-primary-16: color-mix(in srgb, var(--wall-primary) 20%, transparent);
+  --m3-primary-26: color-mix(in srgb, var(--wall-primary) 32%, transparent);
+  --m3-primary-42: color-mix(in srgb, var(--wall-primary) 48%, transparent);
+  --m3-primary-65: color-mix(in srgb, var(--wall-primary) 72%, transparent);
+
+  --m3-secondary-12: color-mix(in srgb, var(--wall-secondary) 16%, transparent);
+  --m3-secondary-22: color-mix(in srgb, var(--wall-secondary) 28%, transparent);
+  --m3-tertiary-14: color-mix(in srgb, var(--wall-tertiary) 18%, transparent);
+  --m3-tertiary-24: color-mix(in srgb, var(--wall-tertiary) 30%, transparent);
+  --m3-error-20: color-mix(in srgb, var(--wall-error) 22%, transparent);
+
+  /* --- Specular Borders & Controlled Gaming Glows --- */
+  --m3-border-faint: color-mix(in srgb, var(--wall-primary) 15%, rgba(255, 255, 255, 0.04));
+  --m3-border-subtle: color-mix(in srgb, var(--wall-primary) 28%, rgba(255, 255, 255, 0.07));
+  --m3-border-bright: color-mix(in srgb, var(--wall-primary) 68%, rgba(255, 255, 255, 0.16));
+  --m3-top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  --gaming-glow-xs: 0 0 8px var(--m3-primary-26);
+  --gaming-glow-sm: 0 0 12px var(--m3-primary-26);
+  --gaming-glow: 0 0 20px var(--m3-primary-42);
+  --gaming-glow-lg: 0 0 30px var(--m3-primary-65);
+
+  /* --- Concentric M3 Shape System (Outer 22px - 8px gap = Inner 14px) --- */
+  --m3-radius-xs: 8px;
+  --m3-radius-s: 11px;
+  --m3-radius-m: 14px;
+  --m3-radius-l: 22px;
+  --m3-radius-xl: 26px;
+  --m3-radius-full: 999px;
+
+  /* --- Expressive Spring Physics --- */
+  --m3-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --m3-fast: 0.15s var(--m3-spring);
+  --m3-med: 0.24s var(--m3-spring);
+}
+
+/* ============================================================
+   1. DISCORD VARIABLE MAPPING (Classic + Visual Refresh 2025/26)
+============================================================ */
+:root,
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.visual-refresh {
+  /* Core Legacy & Current Surfaces */
+  --background-primary: var(--m3-amoled) !important;
+  --background-secondary: var(--m3-surface-1) !important;
+  --background-secondary-alt: var(--m3-surface-2) !important;
+  --background-tertiary: var(--m3-amoled) !important;
+  --background-accent: var(--wall-primary-container) !important;
+  --background-floating: var(--m3-surface-2) !important;
+  --background-nested-floating: var(--m3-surface-3) !important;
+  --background-mobile-primary: var(--m3-amoled) !important;
+  --background-mobile-secondary: var(--m3-surface-1) !important;
+
+  /* Discord Visual Refresh Semantic Surface Tokens */
+  --bg-base-primary: var(--m3-amoled) !important;
+  --bg-base-secondary: var(--m3-surface-1) !important;
+  --bg-base-tertiary: var(--m3-amoled) !important;
+  --background-base-lowest: var(--m3-amoled) !important;
+  --background-base-lower: var(--m3-surface-1) !important;
+  --background-base-low: var(--m3-surface-1) !important;
+  --background-surface-high: var(--m3-surface-2) !important;
+  --background-surface-higher: var(--m3-surface-3) !important;
+  --background-surface-highest: var(--m3-surface-4) !important;
+  --bg-surface-overlay: var(--m3-surface-2) !important;
+  --bg-surface-raised: var(--m3-surface-2) !important;
+  --bg-overlay-app-frame: var(--m3-amoled) !important;
+  --bg-overlay-chat: var(--m3-amoled) !important;
+  --bg-overlay-home: var(--m3-amoled) !important;
+  --bg-overlay-floating: var(--m3-surface-2) !important;
+  --bg-overlay-hover: var(--m3-primary-06) !important;
+  --bg-overlay-active: var(--m3-primary-16) !important;
+  --bg-overlay-selected: var(--m3-primary-26) !important;
+  --chat-background: var(--m3-amoled) !important;
+  --chat-background-default: var(--m3-amoled) !important;
+  --home-background: var(--m3-amoled) !important;
+  --card-primary-bg: var(--m3-surface-2) !important;
+  --card-secondary-bg: var(--m3-surface-1) !important;
+
+  /* Borders */
+  --border-faint: var(--m3-border-faint) !important;
+  --border-subtle: var(--m3-border-subtle) !important;
+  --border-normal: var(--m3-border-subtle) !important;
+  --border-strong: var(--m3-border-bright) !important;
+  --input-border: var(--m3-border-subtle) !important;
+
+  /* Interactive Modifiers */
+  --background-modifier-hover: var(--m3-primary-06) !important;
+  --background-modifier-active: var(--m3-primary-16) !important;
+  --background-modifier-selected: var(--m3-primary-26) !important;
+  --background-modifier-accent: var(--m3-border-subtle) !important;
+  --channeltextarea-background: var(--m3-surface-2) !important;
+  --input-background: var(--m3-surface-2) !important;
+
+  /* Typography & Icons */
+  --header-primary: var(--m3-text-bright) !important;
+  --header-secondary: var(--m3-text-secondary) !important;
+  --text-default: var(--m3-text-normal) !important;
+  --text-primary: var(--m3-text-bright) !important;
+  --text-secondary: var(--m3-text-secondary) !important;
+  --text-normal: var(--m3-text-normal) !important;
+  --text-muted: var(--m3-text-muted) !important;
+  --text-subtle: var(--m3-text-muted) !important;
+  --text-link: var(--wall-secondary) !important;
+  --link-colour: var(--wall-secondary) !important;
+  --channels-default: var(--m3-text-muted) !important;
+  --channel-icon: var(--m3-text-muted) !important;
+  --interactive-normal: var(--m3-text-secondary) !important;
+  --interactive-hover: var(--m3-text-bright) !important;
+  --interactive-active: var(--m3-text-bright) !important;
+  --interactive-muted: var(--m3-text-faint) !important;
+  --icon-primary: var(--m3-text-bright) !important;
+  --icon-secondary: var(--m3-text-secondary) !important;
+  --icon-muted: var(--m3-text-muted) !important;
+
+  /* Branding & Status (Full Classic + Visual Refresh Coverage) */
+  --brand-260: color-mix(in srgb, var(--wall-primary) 55%, #FFFFFF) !important;
+  --brand-300: color-mix(in srgb, var(--wall-primary) 65%, #FFFFFF) !important;
+  --brand-330: color-mix(in srgb, var(--wall-primary) 72%, #FFFFFF) !important;
+  --brand-360: color-mix(in srgb, var(--wall-primary) 78%, #FFFFFF) !important;
+  --brand-400: color-mix(in srgb, var(--wall-primary) 84%, #FFFFFF) !important;
+  --brand-430: color-mix(in srgb, var(--wall-primary) 90%, #FFFFFF) !important;
+  --brand-460: color-mix(in srgb, var(--wall-primary) 95%, #FFFFFF) !important;
+  --brand-500: var(--wall-primary) !important;
+  --brand-530: color-mix(in srgb, var(--wall-primary) 92%, #000000) !important;
+  --brand-560: color-mix(in srgb, var(--wall-primary) 85%, #000000) !important;
+  --brand-600: color-mix(in srgb, var(--wall-primary) 72%, #000000) !important;
+  --brand-630: color-mix(in srgb, var(--wall-primary) 64%, #000000) !important;
+  --brand-660: color-mix(in srgb, var(--wall-primary) 56%, #000000) !important;
+  --brand-700: color-mix(in srgb, var(--wall-primary) 46%, #000000) !important;
+  --brand-experiment: var(--wall-primary) !important;
+  --brand-experiment-560: var(--wall-primary-container) !important;
+  --text-brand: var(--wall-primary) !important;
+  --icon-brand: var(--wall-primary) !important;
+  --bg-brand: var(--wall-primary) !important;
+  --background-brand: var(--wall-primary) !important;
+  --border-brand: var(--wall-primary) !important;
+  --focus-primary: var(--wall-primary) !important;
+  --control-brand-foreground: var(--wall-on-primary) !important;
+  --control-brand-foreground-new: var(--wall-on-primary) !important;
+  --control-primary-background: var(--wall-primary) !important;
+  --control-primary-background-hover: color-mix(in srgb, var(--wall-primary) 85%, #FFFFFF) !important;
+  --control-primary-background-active: color-mix(in srgb, var(--wall-primary) 80%, #000000) !important;
+  --button-filled-brand-background: var(--wall-primary) !important;
+  --button-filled-brand-background-hover: color-mix(in srgb, var(--wall-primary) 85%, #FFFFFF) !important;
+  --button-filled-brand-background-active: color-mix(in srgb, var(--wall-primary) 80%, #000000) !important;
+  --button-filled-brand-text: var(--wall-on-primary) !important;
+  --button-filled-brand-border: var(--m3-border-bright) !important;
+  --button-outline-brand-border: var(--wall-primary) !important;
+  --button-outline-brand-text: var(--wall-primary) !important;
+  --button-outline-brand-text-hover: var(--wall-on-primary) !important;
+  --button-outline-brand-background-hover: var(--wall-primary) !important;
+  --button-tonal-brand-background: var(--wall-primary-container) !important;
+  --button-tonal-brand-background-hover: var(--m3-primary-42) !important;
+  --button-tonal-brand-text: var(--wall-on-primary-container) !important;
+  --checkbox-background-checked: var(--wall-primary) !important;
+  --checkbox-border-checked: var(--wall-primary) !important;
+  --status-danger: var(--wall-error) !important;
+  --button-danger-background: var(--wall-error) !important;
+  --status-positive: var(--wall-positive) !important;
+  --status-warning: var(--wall-warning) !important;
+  --mention-background: var(--m3-primary-26) !important;
+  --mention-foreground: var(--m3-text-bright) !important;
+  --background-mentioned: var(--m3-tertiary-14) !important;
+  --background-mentioned-hover: var(--m3-tertiary-24) !important;
+  --background-message-highlight: var(--m3-secondary-12) !important;
+  --background-message-highlight-hover: var(--m3-secondary-22) !important;
+
+  /* Scrollbars */
+  --scrollbar-thin-thumb: var(--m3-primary-42) !important;
+  --scrollbar-thin-track: transparent !important;
+  --scrollbar-auto-thumb: var(--m3-primary-26) !important;
+  --scrollbar-auto-track: transparent !important;
+
+  /* Elevations */
+  --elevation-stroke: 0 0 0 1px var(--m3-border-subtle) !important;
+  --elevation-low: 0 4px 16px rgba(0, 0, 0, 0.72) !important;
+  --elevation-medium: 0 8px 28px rgba(0, 0, 0, 0.85) !important;
+  --elevation-high: 0 16px 46px rgba(0, 0, 0, 0.94), var(--gaming-glow-sm) !important;
+}
+
+/* ============================================================
+   2. GLOBAL BASE, TYPOGRAPHY & AMBIENT RGB TOP EDGE
+============================================================ */
+html,
+body,
+#app-mount,
+div[class*="app_"],
+div[class*="bg_"] {
+  background: var(--m3-amoled) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient Hardware-Style RGB Strip (Works on Windows, Linux, macOS & Web) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--m3-rgb-line-height);
+  background: linear-gradient(90deg,
+      var(--wall-primary),
+      var(--wall-secondary),
+      var(--wall-tertiary),
+      var(--wall-primary));
+  background-size: 300% 100%;
+  animation: m3-rgb-slide 9s linear infinite;
+  box-shadow: 0 1px 14px var(--m3-primary-65);
+  pointer-events: none;
+  z-index: 10000;
+}
+
+::selection {
+  background: var(--m3-primary-42) !important;
+  color: var(--m3-text-bright) !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--wall-primary) !important;
+  outline-offset: 2px;
+  border-radius: var(--m3-radius-xs);
+}
+
+[class*="scroller_"] {
+  background: transparent !important;
+}
+
+/* Tabular digits for crisp alignment on timestamps & counters */
+time,
+span[class*="timestamp_"],
+div[class*="numberBadge_"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Standard subtle horizontal dividers (excluding toolbar vertical bars) */
+hr,
+div[class*="menu_"] div[class*="separator_"] {
+  border-color: var(--m3-border-faint) !important;
+}
+
+/* ============================================================
+   3. BENTO LAYOUT ENGINE (Visual Refresh & Classic Compatible)
+============================================================ */
+
+/* --- Classic Discord Layout --- */
+html:not(.visual-refresh) nav[class*="guilds_"] {
+  margin: 0 0 var(--m3-gap) var(--m3-gap) !important;
+}
+
+html:not(.visual-refresh) div[class*="base_"] {
+  padding: 0 var(--m3-gap) var(--m3-gap) var(--m3-gap) !important;
+  gap: var(--m3-gap);
+}
+
+html:not(.visual-refresh) div[class*="base_"]>div[class*="content_"] {
+  gap: var(--m3-gap);
+}
+
+html:not(.visual-refresh) div[class*="sidebar_"] {
+  gap: var(--m3-gap);
+}
+
+/* --- Visual Refresh (2025/2026) Layout --- */
+html.visual-refresh div[class*="base_"]>div[class*="content_"] {
+  gap: var(--m3-gap);
+  padding: 0 var(--m3-gap) var(--m3-gap) var(--m3-gap) !important;
+  background: var(--m3-amoled) !important;
+}
+
+html.visual-refresh div[class*="sidebar_"] {
+  gap: var(--m3-gap);
+  background: transparent !important;
+  border: none !important;
+}
+
+html.visual-refresh nav[class*="guilds_"] {
+  margin: 0 !important;
+  border-right: 1px solid var(--m3-border-subtle) !important;
+}
+
+html.visual-refresh div[class*="sidebarList_"] {
+  background: radial-gradient(circle at 50% 0%,
+      color-mix(in srgb, var(--wall-primary) var(--m3-spotlight-opacity), transparent),
+      transparent 58%),
+    var(--m3-surface-1) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-l) !important;
+  box-shadow: var(--m3-top-sheen);
+  transition: border-color var(--m3-med), box-shadow var(--m3-med);
+  overflow: hidden;
+}
+
+html.visual-refresh div[class*="page_"] {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* --- Main Chat / Friends / Discovery / Shop Bento Islands --- */
+div[class*="chat_"],
+div[class*="pageWrapper_"],
+div[class*="container_"]:has(> div[class*="tabBody_"]),
+div[class*="shop_"] {
+  background: radial-gradient(circle at 50% 0%,
+      color-mix(in srgb, var(--wall-primary) var(--m3-spotlight-opacity), transparent),
+      transparent 50%),
+    var(--m3-amoled) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-l) !important;
+  box-shadow: var(--m3-top-sheen);
+  transition: border-color var(--m3-med), box-shadow var(--m3-med);
+  overflow: hidden;
+}
+
+main[class*="chatContent_"] {
+  background: transparent !important;
+}
+
+/* Remove legacy harsh shadow line below chat header */
+div[class*="chat_"]>div[class*="content_"]::before {
+  display: none !important;
+}
+
+/* ============================================================
+   4. TITLEBAR & WINDOW CONTROLS
+============================================================ */
+div[class*="titleBar_"],
+html.visual-refresh div[class*="bar_"] {
+  background: var(--m3-amoled) !important;
+  border-bottom: none !important;
+}
+
+div[class*="winButton_"] {
+  border-radius: var(--m3-radius-full) !important;
+  margin: 3px 3px;
+  width: 26px;
+  height: 20px;
+  transition: background-color var(--m3-fast), color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+div[class*="winButton_"]:hover {
+  background: var(--m3-primary-26) !important;
+  color: var(--m3-text-bright) !important;
+}
+
+div[class*="winButtonClose_"]:hover {
+  background: var(--wall-error) !important;
+  color: var(--wall-on-error) !important;
+  box-shadow: 0 0 12px var(--wall-error) !important;
+}
+
+/* ============================================================
+   5. SERVER DOCK (Leftmost Rail, Folders & Badges)
+============================================================ */
+nav[class*="guilds_"] {
+  background: var(--m3-surface-1) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-l) !important;
+  padding-top: 6px;
+  box-shadow: var(--m3-top-sheen);
+}
+
+/* Active / Unread Guild Indicator Pills */
+div[class*="listItem_"] div[class*="pill_"] span {
+  background: linear-gradient(180deg, var(--wall-primary), var(--wall-secondary)) !important;
+  box-shadow: 0 0 10px var(--m3-primary-65) !important;
+  border-radius: var(--m3-radius-full) !important;
+  width: 4px !important;
+  transition: height var(--m3-med), opacity var(--m3-med), transform var(--m3-med) !important;
+}
+
+/* Guild Home, Add Server, Discovery & Folder Icons */
+div[class*="childWrapper_"],
+div[class*="circleIconButton_"],
+div[class*="folderIconWrapper_"] {
+  background: var(--m3-surface-3) !important;
+  border: 1px solid var(--m3-border-faint) !important;
+  color: var(--m3-text-normal) !important;
+  transition: background-color var(--m3-fast), border-color var(--m3-fast), box-shadow var(--m3-fast), transform var(--m3-fast) !important;
+}
+
+div[class*="circleIconButton_"]:hover,
+div[class*="circleIconButton_"][class*="selected_"],
+div[class*="wrapper_"][class*="selected_"] div[class*="childWrapper_"] {
+  background: var(--wall-primary) !important;
+  color: var(--wall-on-primary) !important;
+  border-color: var(--m3-border-bright) !important;
+  box-shadow: var(--gaming-glow-sm) !important;
+}
+
+/* Tactile Guild Icon Hover Halo */
+div[class*="blobContainer_"] {
+  transition: transform var(--m3-fast);
+}
+
+div[class*="blobContainer_"]:hover {
+  transform: scale(1.06);
+}
+
+div[class*="blobContainer_"][class*="selected_"] {
+  filter: drop-shadow(0 0 8px var(--m3-primary-42));
+}
+
+/* Guild Folders */
+div[class*="expandedFolderBackground_"] {
+  background: var(--m3-primary-06) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-l) !important;
+}
+
+/* Guild Separator */
+div[class*="guildSeparator_"] {
+  background: linear-gradient(90deg, transparent, var(--m3-border-bright), transparent) !important;
+  height: 2px !important;
+  width: 28px !important;
+  border-radius: var(--m3-radius-full);
+}
+
+/* Unread / Mention Badges (Box-shadow ring prevents text clipping!) */
+div[class*="numberBadge_"],
+span[class*="numberBadge_"],
+div[class*="base_"][class*="eyebrow_"] {
+  background: linear-gradient(135deg, var(--wall-primary), var(--wall-tertiary)) !important;
+  color: var(--wall-on-primary) !important;
+  font-weight: 800 !important;
+  border: none !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: 0 0 0 2px var(--m3-amoled), 0 0 10px var(--m3-primary-65) !important;
+}
+
+/* ============================================================
+   6. CHANNEL SIDEBAR, CATEGORIES & UNREADS
+============================================================ */
+div[class*="sidebar_"] {
+  background: transparent !important;
+}
+
+/* Classic Channel Container & DM List */
+html:not(.visual-refresh) div[class*="sidebar_"]>nav[class*="container_"],
+html:not(.visual-refresh) div[class*="sidebar_"]>div[class*="privateChannels_"] {
+  background: radial-gradient(circle at 50% 0%,
+      color-mix(in srgb, var(--wall-primary) var(--m3-spotlight-opacity), transparent),
+      transparent 52%),
+    var(--m3-surface-1) !important;
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: var(--m3-top-sheen);
+  overflow: hidden;
+}
+
+html.visual-refresh div[class*="sidebarList_"]>nav[class*="container_"],
+html.visual-refresh div[class*="sidebarList_"]>div[class*="privateChannels_"] {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Server Name Header Banner */
+div[class*="sidebar_"] header[class*="header_"] {
+  background: transparent !important;
+  border-bottom: 1px solid var(--m3-border-faint) !important;
+  box-shadow: none !important;
+  transition: background-color var(--m3-fast);
+}
+
+div[class*="sidebar_"] header[class*="header_"]:hover {
+  background: var(--m3-primary-06) !important;
+}
+
+/* DM Quick-Find Button */
+div[class*="privateChannels_"] div[class*="searchBar_"] {
+  background: transparent !important;
+  border-bottom: 1px solid var(--m3-border-faint) !important;
+  box-shadow: none !important;
+}
+
+div[class*="privateChannels_"] button[class*="searchBarComponent_"] {
+  background: var(--m3-surface-2) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-full) !important;
+  color: var(--m3-text-muted) !important;
+  padding: 0 12px !important;
+  transition: border-color var(--m3-fast), background-color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+div[class*="privateChannels_"] button[class*="searchBarComponent_"]:hover {
+  border-color: var(--wall-primary) !important;
+  background: var(--m3-surface-3) !important;
+  color: var(--m3-text-bright) !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+}
+
+/* Category Headers */
+div[class*="containerDefault_"] div[class*="wrapper_"] span[class*="name_"],
+h2[class*="privateChannelsHeaderContainer_"] {
+  color: color-mix(in srgb, var(--wall-secondary) 82%, #FFFFFF) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em;
+  font-size: 11px !important;
+  opacity: 0.88;
+}
+
+/* Channel & DM Rows */
+li[class*="containerDefault_"] div[class*="link_"],
+li[class*="channel_"] a[class*="link_"],
+div[class*="channel_"] a[class*="link_"] {
+  border-radius: var(--m3-radius-m) !important;
+  margin: 1px 6px;
+  border: 1px solid transparent;
+  transition: background-color var(--m3-fast), border-color var(--m3-fast), transform var(--m3-fast);
+}
+
+li[class*="containerDefault_"] div[class*="link_"]:hover,
+li[class*="channel_"] a[class*="link_"]:hover,
+div[class*="channel_"] a[class*="link_"]:hover {
+  background: var(--m3-primary-06) !important;
+  border-color: var(--m3-border-faint);
+  transform: translateX(2px);
+}
+
+/* Active / Selected Channel */
+div[class*="modeSelected_"] div[class*="link_"],
+li[class*="modeSelected_"] a,
+li[class*="channel_"] a[class*="selected_"],
+div[class*="channel_"] a[class*="selected_"],
+li[class*="channel_"] div[class*="selected_"] {
+  background: linear-gradient(90deg, var(--m3-primary-42), var(--m3-primary-10)) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  box-shadow: inset 3px 0 0 var(--wall-primary), var(--gaming-glow-sm) !important;
+}
+
+div[class*="modeSelected_"] div[class*="name_"],
+li[class*="channel_"] a[class*="selected_"] {
+  color: var(--m3-text-bright) !important;
+  font-weight: 600 !important;
+}
+
+div[class*="modeSelected_"] svg[class*="icon_"] {
+  color: var(--wall-secondary) !important;
+  filter: drop-shadow(0 0 6px var(--m3-secondary-22));
+}
+
+/* Channel Unread Indicator Dot ONLY (Fixes squashed "New Unreads" bar bug) */
+li[class*="containerDefault_"] div[class*="unread_"],
+div[class*="modeUnreadImportant_"]>div[class*="unread_"] {
+  background: var(--wall-secondary) !important;
+  box-shadow: 0 0 8px var(--wall-secondary) !important;
+  width: 4px !important;
+  height: 12px !important;
+  border-radius: var(--m3-radius-full) !important;
+  margin-top: -6px !important;
+}
+
+/* Floating "New Unreads" Pill in Channel List */
+div[class*="unreadBar_"],
+div[class*="bar_"][class*="unread_"] {
+  background: var(--m3-glass) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid var(--wall-primary) !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: var(--gaming-glow-sm), 0 6px 16px rgba(0, 0, 0, 0.75) !important;
+  color: var(--m3-text-bright) !important;
+}
+
+/* Voice Channel Connected Users */
+div[class*="voiceUser_"] div[class*="content_"] {
+  border-radius: var(--m3-radius-s) !important;
+  transition: background-color var(--m3-fast);
+}
+
+div[class*="voiceUser_"] div[class*="content_"]:hover {
+  background: var(--m3-primary-06) !important;
+}
+
+/* ============================================================
+   7. USER PANEL, VOICE CONTROLS & VENCORD SPOTIFY
+============================================================ */
+section[class*="panels_"] {
+  background: radial-gradient(circle at 0% 0%, var(--m3-primary-16), transparent 65%), var(--m3-glass-heavy) !important;
+  backdrop-filter: blur(var(--m3-blur)) saturate(160%) !important;
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.75), var(--m3-top-sheen) !important;
+  padding: 4px !important;
+  transition: border-color var(--m3-med), box-shadow var(--m3-med);
+  overflow: hidden;
+}
+
+section[class*="panels_"]>div,
+div[class*="container_"][class*="voice_"],
+div[class*="wrapper_"][class*="activityPanel_"] {
+  background: transparent !important;
+  border-color: var(--m3-border-faint) !important;
+}
+
+/* Speaking Avatar Ring */
+div[class*="avatarSpeaking_"] {
+  box-shadow: 0 0 0 2px var(--wall-secondary), 0 0 14px var(--wall-secondary) !important;
+  border-radius: 50% !important;
+}
+
+/* Mute / Deafen / Settings / Voice Action Buttons */
+section[class*="panels_"] button[class*="button_"] {
+  border-radius: var(--m3-radius-full) !important;
+  transition: background-color var(--m3-fast), color var(--m3-fast), box-shadow var(--m3-fast), transform var(--m3-fast);
+}
+
+section[class*="panels_"] button[class*="button_"]:hover {
+  background: var(--m3-primary-26) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+  transform: translateY(-1px);
+}
+
+/* Vencord Spotify Player Card */
+#vc-spotify-player {
+  background: linear-gradient(135deg, var(--m3-primary-16), var(--m3-secondary-12)) !important;
+  border-radius: var(--m3-radius-m) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: var(--m3-top-sheen), 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  margin: 4px 4px 6px 4px !important;
+  padding: 10px !important;
+}
+
+#vc-spotify-album-image {
+  border-radius: var(--m3-radius-s) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+#vc-spotify-progress-bar>[class*="slider_"] [class*="barFill_"] {
+  background: linear-gradient(90deg, var(--wall-primary), var(--wall-secondary)) !important;
+  box-shadow: 0 0 8px var(--wall-primary);
+}
+
+.vc-spotify-button {
+  border-radius: var(--m3-radius-full) !important;
+  transition: background-color var(--m3-fast), transform var(--m3-fast);
+}
+
+.vc-spotify-button:hover {
+  background: var(--m3-primary-26) !important;
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   8. CHAT HEADER, SEARCH PILL & TOOLBAR
+============================================================ */
+section[class*="title_"],
+header[class*="headerBar_"] {
+  background: var(--m3-glass) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border-bottom: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+  z-index: 3;
+}
+
+/* Search Bar Pill */
+div[class*="search_"] div[class*="searchBar_"] {
+  background: var(--m3-surface-1) !important;
+  border-radius: var(--m3-radius-full) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  padding: 2px 8px;
+  transition: width var(--m3-med), border-color var(--m3-fast), box-shadow var(--m3-fast), background-color var(--m3-fast);
+}
+
+div[class*="search_"] div[class*="searchBar_"]:focus-within {
+  background: var(--m3-surface-2) !important;
+  border-color: var(--wall-primary) !important;
+  box-shadow: var(--gaming-glow-sm) !important;
+  width: 256px !important;
+}
+
+/* Header Toolbar Icon Buttons */
+div[class*="toolbar_"] div[class*="iconWrapper_"] {
+  border-radius: var(--m3-radius-s) !important;
+  padding: 4px;
+  transition: background-color var(--m3-fast), color var(--m3-fast), box-shadow var(--m3-fast), transform var(--m3-fast);
+}
+
+div[class*="toolbar_"] div[class*="iconWrapper_"]:hover {
+  background: var(--m3-primary-16) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+  transform: translateY(-1px);
+}
+
+div[class*="toolbar_"] div[class*="selected_"] {
+  background: var(--m3-primary-26) !important;
+  color: var(--wall-secondary) !important;
+}
+
+/* ============================================================
+   9. MESSAGES, DIVIDERS, EMBEDS, CODEBLOCKS & REACTIONS
+============================================================ */
+
+/* Messages: Preserves natural group spacing + Zero layout shift on hover */
+li[class*="messageListItem_"] div[class*="message_"] {
+  border-radius: var(--m3-radius-m) !important;
+  margin-left: 8px !important;
+  margin-right: 8px !important;
+  transition: background-color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+li[class*="messageListItem_"] div[class*="message_"]:hover {
+  background: var(--m3-surface-1) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-subtle) !important;
+}
+
+/* Mentioned Messages - Rounded Neon Accent Bar */
+div[class*="mentioned_"] {
+  background: linear-gradient(90deg, var(--m3-tertiary-14), transparent 82%) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-tertiary-24) !important;
+}
+
+div[class*="mentioned_"]::before {
+  background: linear-gradient(180deg, var(--wall-tertiary), var(--wall-primary)) !important;
+  width: 3px !important;
+  top: 4px !important;
+  bottom: 4px !important;
+  left: 2px !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: 0 0 10px var(--wall-tertiary) !important;
+}
+
+/* Currently Replying-To Highlight */
+div[class*="replying_"] {
+  background: linear-gradient(90deg, var(--m3-secondary-12), transparent 82%) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-secondary-22) !important;
+}
+
+div[class*="replying_"]::before {
+  background: var(--wall-secondary) !important;
+  width: 3px !important;
+  top: 4px !important;
+  bottom: 4px !important;
+  left: 2px !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: 0 0 10px var(--wall-secondary) !important;
+}
+
+/* Chat Date Dividers (Fading Hairline + Floating M3 Pill) */
+div[class*="divider_"][class*="hasContent_"]:not([class*="isUnread_"]) {
+  border-top: none !important;
+  background: linear-gradient(90deg, transparent, var(--m3-border-subtle) 18%, var(--m3-border-subtle) 82%, transparent) !important;
+  height: 1px !important;
+}
+
+div[class*="divider_"][class*="hasContent_"]:not([class*="isUnread_"]) span[class*="content_"] {
+  background: var(--m3-surface-2) !important;
+  color: var(--m3-text-muted) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-full) !important;
+  padding: 2px 12px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em;
+}
+
+/* "NEW" Unread Message Divider */
+div[class*="isUnread_"] {
+  border-color: var(--wall-tertiary) !important;
+  box-shadow: 0 0 10px var(--m3-tertiary-24);
+}
+
+span[class*="unreadPill_"] {
+  background: linear-gradient(135deg, var(--wall-tertiary), var(--wall-primary)) !important;
+  color: var(--wall-on-tertiary) !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: 0 0 12px var(--m3-tertiary-24);
+  padding: 0 9px;
+  font-weight: 800 !important;
+}
+
+span[class*="unreadPillCap_"] {
+  display: none !important;
+}
+
+/* Inline @Mention & #Channel Pills */
+span[class*="wrapper_"][class*="mention"],
+span[class*="mention"] {
+  background: var(--m3-primary-26) !important;
+  color: var(--m3-text-bright) !important;
+  border-radius: 6px !important;
+  padding: 0 5px !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-bright);
+  transition: background-color var(--m3-fast), color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+span[class*="wrapper_"][class*="mention"]:hover,
+span[class*="mention"]:hover {
+  background: var(--wall-primary) !important;
+  color: var(--wall-on-primary) !important;
+  box-shadow: var(--gaming-glow-xs);
+}
+
+/* Bot / App & System Tags */
+span[class*="botTag_"] {
+  background: linear-gradient(135deg, var(--wall-primary), color-mix(in srgb, var(--wall-primary) 55%, var(--wall-secondary))) !important;
+  color: var(--wall-on-primary) !important;
+  border-radius: var(--m3-radius-full) !important;
+  padding: 0 6px !important;
+  font-weight: 700 !important;
+}
+
+/* Reply Spine */
+div[class*="repliedMessage_"]::before {
+  border-color: color-mix(in srgb, var(--wall-secondary) 75%, transparent) !important;
+  border-width: 2px !important;
+}
+
+/* Blockquotes */
+div[class*="blockquoteContainer_"] div[class*="blockquoteDivider_"] {
+  background: linear-gradient(180deg, var(--wall-primary), var(--wall-secondary)) !important;
+  border-radius: var(--m3-radius-full) !important;
+  width: 3px !important;
+  box-shadow: 0 0 8px var(--m3-primary-42);
+}
+
+/* Spoilers */
+span[class*="spoilerContent_"][class*="hidden_"] {
+  background: var(--m3-surface-3) !important;
+  border: 1px solid var(--m3-border-subtle);
+  border-radius: 6px !important;
+  transition: background-color var(--m3-fast), border-color var(--m3-fast);
+}
+
+span[class*="spoilerContent_"][class*="hidden_"]:hover {
+  background: var(--m3-primary-26) !important;
+  border-color: var(--wall-primary);
+}
+
+/* Embeds, Audio Players, Attachments & Server Invites */
+article[class*="embed_"],
+div[class*="embedFull_"],
+div[class*="wrapperAudio_"],
+div[class*="invite_"],
+div[class*="fileWrapper_"],
+div[class*="attachment_"] {
+  background: var(--m3-surface-2) !important;
+  border-radius: var(--m3-radius-m) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.58), var(--m3-top-sheen) !important;
+  transition: border-color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+article[class*="embed_"]:hover,
+div[class*="embedFull_"]:hover,
+div[class*="invite_"]:hover {
+  border-color: var(--m3-border-bright) !important;
+}
+
+/* Media / Image / Video Rounding & Video Player Scrubber */
+div[class*="imageWrapper_"],
+div[class*="wrapper_"][class*="wrapperControlsHidden_"],
+div[class*="mediaAttachmentsContainer_"] {
+  border-radius: var(--m3-radius-m) !important;
+}
+
+div[class*="mediaBarGrabber_"],
+div[class*="mediaBarProgress_"],
+div[class*="mediaBarProgress_"]::before,
+div[class*="mediaBarProgress_"]::after {
+  background: linear-gradient(90deg, var(--wall-primary), var(--wall-secondary)) !important;
+}
+
+/* Code Blocks & Inline Code */
+div[class*="markup_"] pre {
+  background: var(--m3-surface-1) !important;
+  border-radius: var(--m3-radius-m) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+div[class*="markup_"] pre>code {
+  background: transparent !important;
+  border: none !important;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+div[class*="markup_"] code.inline {
+  background: var(--m3-surface-3) !important;
+  color: color-mix(in srgb, var(--wall-secondary) 35%, var(--m3-text-bright)) !important;
+  border: 1px solid var(--m3-border-faint);
+  border-radius: 6px !important;
+  padding: 0.1em 0.4em !important;
+}
+
+/* Reactions - M3 Pill Chips */
+div[class*="reaction_"] {
+  background: var(--m3-surface-2) !important;
+  border-radius: var(--m3-radius-full) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  padding: 1px 6px;
+  transition: background-color var(--m3-fast), border-color var(--m3-fast), transform var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+div[class*="reaction_"]:hover {
+  border-color: var(--wall-primary) !important;
+  background: var(--m3-primary-16) !important;
+  transform: translateY(-1px);
+}
+
+div[class*="reactionMe_"] {
+  background: var(--m3-primary-26) !important;
+  border-color: var(--wall-primary) !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+}
+
+/* Message Hover Action Pill Toolbar */
+div[class*="buttonContainer_"] div[class*="buttons_"] div[class*="wrapper_"] {
+  background: var(--m3-glass-heavy) !important;
+  backdrop-filter: blur(16px) !important;
+  border-radius: var(--m3-radius-full) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8), var(--gaming-glow-xs) !important;
+  padding: 2px 4px;
+}
+
+div[class*="buttonContainer_"] div[class*="button_"] {
+  border-radius: var(--m3-radius-full) !important;
+  transition: background-color var(--m3-fast), color var(--m3-fast), transform var(--m3-fast);
+}
+
+div[class*="buttonContainer_"] div[class*="button_"]:hover {
+  background: var(--m3-primary-26) !important;
+  color: #FFFFFF !important;
+  transform: scale(1.08);
+}
+
+/* Forum Channels & Thread Cards */
+li[class*="card_"][class*="mainCard_"],
+div[class*="mainCard_"] {
+  background: var(--m3-surface-2) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-l) !important;
+  box-shadow: var(--m3-top-sheen);
+  transition: background-color var(--m3-med), border-color var(--m3-med), box-shadow var(--m3-med), transform var(--m3-med);
+}
+
+li[class*="card_"][class*="mainCard_"]:hover,
+div[class*="mainCard_"]:hover {
+  background: var(--m3-surface-3) !important;
+  border-color: var(--wall-primary) !important;
+  box-shadow: var(--gaming-glow-sm), 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   10. FLOATING M3 CHAT INPUT DOCK (With Split-Pill Morphing)
+============================================================ */
+form[class*="form_"] {
+  padding: 0 14px 8px 14px !important;
+  margin-top: 0 !important;
+}
+
+form[class*="form_"]::before {
+  display: none !important;
+}
+
+div[class*="channelTextArea_"] {
+  background: transparent !important;
+  margin-bottom: 16px !important;
+}
+
+div[class*="channelTextArea_"] div[class*="scrollableContainer_"] {
+  background: var(--m3-surface-2) !important;
+  border-radius: var(--m3-radius-xl) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), var(--m3-top-sheen) !important;
+  padding: 4px 6px;
+  transition: border-color var(--m3-med), box-shadow var(--m3-med), background-color var(--m3-med), border-radius var(--m3-fast);
+}
+
+div[class*="channelTextArea_"] div[class*="scrollableContainer_"]:hover {
+  border-color: var(--m3-border-bright) !important;
+}
+
+div[class*="channelTextArea_"]:focus-within div[class*="scrollableContainer_"] {
+  background: var(--m3-surface-3) !important;
+  border-color: var(--wall-primary) !important;
+  box-shadow: 0 0 0 1px var(--wall-primary), var(--gaming-glow-sm), 0 10px 28px rgba(0, 0, 0, 0.84) !important;
+}
+
+/* Seamless Split-Pill Morph when Reply / Thread Bar is Attached */
+div[class*="attachedBars_"] {
+  background: var(--m3-surface-1) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-bottom: none !important;
+  border-radius: var(--m3-radius-l) var(--m3-radius-l) 0 0 !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+}
+
+div[class*="channelTextArea_"]:has(> div[class*="attachedBars_"]) div[class*="scrollableContainer_"] {
+  border-top-left-radius: var(--m3-radius-xs) !important;
+  border-top-right-radius: var(--m3-radius-xs) !important;
+}
+
+div[class*="channelTextArea_"]:focus-within:has(> div[class*="attachedBars_"]) div[class*="attachedBars_"] {
+  border-color: var(--m3-border-bright) !important;
+}
+
+/* Pending Upload Attachment Cards */
+ul[class*="channelAttachmentArea_"] li[class*="upload_"] {
+  background: var(--m3-surface-1) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-m) !important;
+}
+
+/* Chat Input Action Buttons (+, GIF, Emoji, Send) */
+div[class*="channelTextArea_"] button[class*="button_"] {
+  border-radius: var(--m3-radius-full) !important;
+  transition: background-color var(--m3-fast), color var(--m3-fast), transform var(--m3-fast);
+}
+
+div[class*="channelTextArea_"] button[class*="button_"]:hover {
+  background: var(--m3-primary-16) !important;
+  color: #FFFFFF !important;
+}
+
+/* Typing Indicator & Slowmode Bar */
+div[class*="typing_"] {
+  background: transparent !important;
+  bottom: 2px !important;
+  font-size: 12px !important;
+  color: var(--m3-text-muted) !important;
+}
+
+/* Jump to Present & New Messages Floating Pills */
+div[class*="jumpToPresentBar_"],
+div[class*="newMessagesBar_"] {
+  background: var(--m3-glass) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid var(--wall-primary) !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: var(--gaming-glow-sm), 0 8px 24px rgba(0, 0, 0, 0.8) !important;
+  margin: 8px 20px !important;
+  padding: 4px 16px !important;
+}
+
+/* ============================================================
+   11. MEMBER LIST, SEARCH RESULTS & THREAD SPLIT-VIEW ISLANDS
+============================================================ */
+
+/* Concentric Inset Bento Cards inside Chat */
+div[class*="chat_"] div[class*="membersWrap_"],
+div[class*="chat_"] aside[class*="membersWrap_"],
+section[class*="searchResultsWrap_"] {
+  background: var(--m3-surface-1) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-m) !important;
+  margin: var(--m3-gap) var(--m3-gap) var(--m3-gap) 0 !important;
+  box-shadow: var(--m3-top-sheen);
+  overflow: hidden;
+}
+
+div[class*="members_"] {
+  background: transparent !important;
+}
+
+/* Role Group Headers */
+h3[class*="membersGroup_"],
+div[class*="membersGroup_"] {
+  color: color-mix(in srgb, var(--wall-secondary) 82%, #FFFFFF) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 11px !important;
+}
+
+/* Member Items */
+div[class*="member_"] {
+  background: transparent !important;
+  border-radius: var(--m3-radius-s) !important;
+  margin: 1px 8px !important;
+  transition: background-color var(--m3-fast), transform var(--m3-fast);
+}
+
+div[class*="member_"] div[class*="layout_"] {
+  border-radius: var(--m3-radius-s) !important;
+}
+
+div[class*="member_"]:hover {
+  background: var(--m3-primary-06) !important;
+  transform: translateX(-2px);
+}
+
+div[class*="member_"][class*="selected_"] {
+  background: var(--m3-primary-26) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-bright), var(--gaming-glow-xs) !important;
+}
+
+/* Search Result Message Cards */
+div[class*="searchResult_"] {
+  background: var(--m3-surface-2) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-m) !important;
+  transition: border-color var(--m3-fast), background-color var(--m3-fast);
+}
+
+div[class*="searchResult_"]:hover {
+  background: var(--m3-surface-3) !important;
+  border-color: var(--wall-primary) !important;
+}
+
+span[class*="highlight_"] {
+  background: var(--m3-primary-42) !important;
+  color: var(--m3-text-bright) !important;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+/* Thread Split-View Island */
+div[class*="resizeHandle_"] {
+  background: transparent !important;
+  width: var(--m3-gap) !important;
+}
+
+div[class*="resizeHandle_"]+div[class*="container_"] {
+  background: var(--m3-amoled) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-l) !important;
+  overflow: hidden;
+}
+
+/* ============================================================
+   12. FRIENDS / HOME VIEW & ACTIVE NOW PANEL
+============================================================ */
+div[class*="tabBody_"]::before {
+  display: none !important;
+}
+
+div[class*="peopleListItem_"] {
+  border-top: 1px solid var(--m3-border-faint) !important;
+  border-radius: var(--m3-radius-m) !important;
+  margin: 2px 12px !important;
+  padding: 12px 14px !important;
+  transition: background-color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+div[class*="peopleListItem_"]:hover {
+  background: var(--m3-surface-1) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-subtle) !important;
+  border-top-color: transparent !important;
+}
+
+div[class*="actionButton_"] {
+  background: var(--m3-surface-3) !important;
+  border: 1px solid var(--m3-border-faint) !important;
+  transition: background-color var(--m3-fast), border-color var(--m3-fast), color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+div[class*="actionButton_"]:hover {
+  background: var(--m3-primary-26) !important;
+  border-color: var(--wall-primary) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+}
+
+/* Friends Top Filter Pills */
+div[class*="tabBar_"] div[class*="item_"] {
+  border-radius: var(--m3-radius-full) !important;
+  transition: background-color var(--m3-fast), color var(--m3-fast);
+}
+
+div[class*="tabBar_"] div[class*="item_"][aria-selected="true"] {
+  background: var(--m3-primary-26) !important;
+  color: var(--m3-text-bright) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-bright) !important;
+}
+
+/* Active Now Right Column */
+div[class*="nowPlayingColumn_"] {
+  background: var(--m3-surface-1) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-m) !important;
+  margin: var(--m3-gap) var(--m3-gap) var(--m3-gap) 0 !important;
+}
+
+div[class*="nowPlayingColumn_"] div[class*="container_"] {
+  background: transparent !important;
+}
+
+div[class*="nowPlayingColumn_"] div[class*="itemCard_"] {
+  background: var(--m3-surface-2) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-m) !important;
+  transition: border-color var(--m3-fast), background-color var(--m3-fast), transform var(--m3-fast);
+}
+
+div[class*="nowPlayingColumn_"] div[class*="itemCard_"]:hover {
+  background: var(--m3-surface-3) !important;
+  border-color: var(--wall-primary) !important;
+  transform: translateY(-1px);
+}
+
+div[class*="nowPlayingColumn_"] div[class*="section_"] {
+  background: var(--m3-surface-1) !important;
+  border-radius: var(--m3-radius-s) !important;
+}
+
+/* ============================================================
+   13. VOICE CALLS, STAGE & STREAM GRID
+============================================================ */
+div[class*="callContainer_"] {
+  background: radial-gradient(circle at 50% 45%, var(--m3-primary-16), var(--m3-amoled) 68%) !important;
+  border-radius: var(--m3-radius-l) !important;
+}
+
+div[class*="callContainer_"] div[class*="tile_"] {
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+}
+
+div[class*="callContainer_"] div[class*="border_"][class*="speaking_"] {
+  border-radius: var(--m3-radius-l) !important;
+  box-shadow: inset 0 0 0 2px var(--wall-secondary), 0 0 22px var(--wall-secondary) !important;
+}
+
+/* Call Bottom Control Buttons */
+div[class*="callContainer_"] button[class*="colorable_"] {
+  border-radius: var(--m3-radius-full) !important;
+  transition: transform var(--m3-fast), box-shadow var(--m3-fast), background-color var(--m3-fast);
+}
+
+div[class*="callContainer_"] button[class*="colorable_"]:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Active Voice / Screen Share Control Pulse (Scoped strictly to calls/panels) */
+div[class*="callContainer_"] button[class*="white_"],
+section[class*="panels_"] button[class*="buttonActive_"] {
+  animation: m3-glow-pulse 2.6s ease-in-out infinite;
+}
+
+/* ============================================================
+   14. QUICK SWITCHER, AUTOCOMPLETE & EXPRESSION PICKER
+============================================================ */
+
+/* Quick Switcher (Ctrl + K) */
+div[class*="quickswitcher_"] {
+  background: var(--m3-glass-heavy) !important;
+  backdrop-filter: blur(26px) saturate(180%) !important;
+  border-radius: var(--m3-radius-xl) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.92), var(--gaming-glow) !important;
+  padding: 18px !important;
+}
+
+div[class*="quickswitcher_"] input[class*="input_"] {
+  background: var(--m3-surface-2) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  border-radius: var(--m3-radius-full) !important;
+  padding: 0 20px !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+}
+
+div[class*="quickswitcher_"] div[class*="result_"] {
+  border-radius: var(--m3-radius-m) !important;
+}
+
+div[class*="quickswitcher_"] div[class*="result_"][aria-selected="true"] {
+  background: var(--m3-primary-26) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-bright) !important;
+}
+
+/* Emoji / GIF / Sticker Expression Drawer */
+div[class*="contentWrapper_"][class*="contentWrapper_"],
+div[class*="emojiPicker_"],
+div[class*="drawerSizingWrapper_"] {
+  background: var(--m3-glass-heavy) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+}
+
+div[class*="navButtonActive_"] {
+  background: var(--m3-primary-26) !important;
+  color: var(--m3-text-bright) !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-bright) !important;
+}
+
+li[class*="emojiItem_"][class*="emojiItemSelected_"],
+div[class*="stickerNode_"]:hover {
+  background: var(--m3-primary-26) !important;
+  border-radius: var(--m3-radius-s) !important;
+}
+
+/* Autocomplete Popout (@mentions, /commands, :emojis:) */
+div[class*="autocomplete_"] div[class*="selected_"] {
+  background: var(--m3-primary-26) !important;
+  border-radius: var(--m3-radius-s) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-bright);
+}
+
+/* ============================================================
+   15. POPOUTS, MODALS, CONTEXT MENUS, TOOLTIPS & PROFILES
+============================================================ */
+div[class*="menu_"],
+div[class*="submenu_"],
+div[class*="root_"][role="dialog"],
+div[class*="modal_"],
+div[class*="autocomplete_"],
+section[class*="positionContainer_"] div[class*="drawerSizingWrapper_"],
+div[class*="messagesPopoutWrap_"],
+div[class*="recentMentionsPopout_"],
+div[class*="streamPreview_"],
+div[class*="popout_"][class*="container_"] {
+  background: var(--m3-glass-heavy) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.92), var(--gaming-glow-sm) !important;
+  animation: m3-pop-in 0.18s var(--m3-spring);
+  overflow: hidden;
+}
+
+/* Modal Footer */
+div[class*="root_"][role="dialog"] div[class*="footer_"] {
+  background: var(--m3-surface-1) !important;
+  border-top: 1px solid var(--m3-border-faint) !important;
+  box-shadow: none !important;
+}
+
+/* Context Menu Items */
+div[class*="menu_"] div[class*="item_"] {
+  border-radius: var(--m3-radius-s) !important;
+  margin: 2px 4px;
+  transition: background-color var(--m3-fast), color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+div[class*="menu_"] div[class*="item_"][class*="focused_"] {
+  background: var(--m3-primary-26) !important;
+  box-shadow: inset 0 0 0 1px var(--m3-border-bright) !important;
+  color: var(--m3-text-bright) !important;
+}
+
+div[class*="menu_"] div[class*="colorDanger_"][class*="focused_"] {
+  background: var(--wall-error) !important;
+  box-shadow: 0 0 12px var(--m3-error-20) !important;
+  color: var(--wall-on-error) !important;
+}
+
+/* Floating M3 Tooltips (Clean pointerless pills ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â zero misaligned triangles) */
+div[class*="tooltip_"] {
+  background: var(--m3-surface-3) !important;
+  color: var(--m3-text-bright) !important;
+  border-radius: var(--m3-radius-s) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  box-shadow: var(--gaming-glow-xs), 0 8px 22px rgba(0, 0, 0, 0.85) !important;
+  font-weight: 600 !important;
+}
+
+div[class*="tooltipPointer_"] {
+  display: none !important;
+}
+
+/* User Profile Popouts & Modals (Preserves custom Nitro profiles) */
+div[class*="userPopoutOuter_"]:not([class*="userProfileOuterThemed_"]),
+div[class*="userProfileOuterUnthemed_"] {
+  background: var(--m3-surface-2) !important;
+  border-radius: var(--m3-radius-xl) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.92), var(--gaming-glow-sm) !important;
+}
+
+div[class*="userPopoutInner_"]:not([class*="userProfileInnerThemed_"]) {
+  background: radial-gradient(circle at 50% 0%, var(--m3-primary-16), transparent 58%), var(--m3-surface-1) !important;
+  border-radius: var(--m3-radius-l) !important;
+}
+
+div[class*="role_"] {
+  background: var(--m3-surface-3) !important;
+  border: 1px solid var(--m3-border-faint) !important;
+  border-radius: var(--m3-radius-full) !important;
+  padding: 2px 8px !important;
+}
+
+/* ============================================================
+   16. SETTINGS, M3 BUTTONS, TOGGLES, SLIDERS & SCOPED INPUTS
+============================================================ */
+div[class*="sidebarRegion_"],
+div[class*="contentRegion_"],
+div[class*="standardSidebarView_"],
+div[class*="contentRegionScroller_"],
+div[class*="sidebarRegionScroller_"] {
+  background: var(--m3-amoled) !important;
+}
+
+div[class*="side_"] div[class*="item_"] {
+  border-radius: var(--m3-radius-m) !important;
+  margin-bottom: 2px;
+  transition: background-color var(--m3-fast), transform var(--m3-fast), border-color var(--m3-fast);
+}
+
+div[class*="side_"] div[class*="item_"]:hover {
+  background: var(--m3-primary-06) !important;
+  transform: translateX(3px);
+}
+
+div[class*="side_"] div[class*="selected_"] {
+  background: linear-gradient(90deg, var(--m3-primary-26), var(--m3-primary-06)) !important;
+  border: 1px solid var(--m3-border-bright) !important;
+  box-shadow: inset 3px 0 0 var(--wall-primary), var(--gaming-glow-xs) !important;
+}
+
+/* Settings Cards */
+div[class*="cardPrimary_"],
+div[class*="settingCard_"],
+div[class*="containerCard_"],
+div[class*="accountProfileCard_"],
+div[class*="background_"][class*="fieldList_"] {
+  background: var(--m3-surface-2) !important;
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), var(--m3-top-sheen) !important;
+}
+
+/* Primary Filled Brand Buttons (Respects --wall-on-primary for WCAG contrast!) */
+button[class*="lookFilled_"][class*="colorBrand_"],
+button[class*="lookFilled_"][class*="colorBrandNew_"],
+a[class*="lookFilled_"][class*="colorBrand_"] {
+  border-radius: var(--m3-radius-full) !important;
+  background: linear-gradient(135deg,
+      var(--wall-primary),
+      color-mix(in srgb, var(--wall-primary) 65%, var(--wall-secondary))) !important;
+  color: var(--wall-on-primary) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 12px var(--m3-primary-26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform var(--m3-fast), box-shadow var(--m3-fast), filter var(--m3-fast) !important;
+}
+
+button[class*="lookFilled_"][class*="colorBrand_"]:hover,
+button[class*="lookFilled_"][class*="colorBrandNew_"]:hover,
+a[class*="lookFilled_"][class*="colorBrand_"]:hover {
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: var(--gaming-glow), 0 6px 20px rgba(0, 0, 0, 0.65) !important;
+  filter: brightness(1.1);
+}
+
+button[class*="lookFilled_"]:active {
+  transform: scale(0.97) !important;
+}
+
+/* Secondary / Neutral Filled Buttons */
+button[class*="lookFilled_"][class*="colorPrimary_"],
+button[class*="lookFilled_"][class*="colorGrey_"] {
+  background: var(--m3-surface-3) !important;
+  color: var(--m3-text-bright) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-full) !important;
+  transition: background-color var(--m3-fast), border-color var(--m3-fast), transform var(--m3-fast);
+}
+
+button[class*="lookFilled_"][class*="colorPrimary_"]:hover,
+button[class*="lookFilled_"][class*="colorGrey_"]:hover {
+  border-color: var(--wall-primary) !important;
+  background: var(--m3-primary-16) !important;
+  transform: translateY(-1px);
+}
+
+/* Positive / Green Buttons */
+button[class*="lookFilled_"][class*="colorGreen_"] {
+  background: linear-gradient(135deg, var(--wall-positive), var(--wall-secondary)) !important;
+  color: var(--wall-on-positive) !important;
+  font-weight: 700 !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--wall-positive) 28%, transparent);
+}
+
+/* Danger / Destructive Buttons */
+button[class*="lookFilled_"][class*="colorRed_"],
+button[class*="lookFilled_"][class*="colorDanger_"] {
+  background: linear-gradient(135deg, var(--wall-error), var(--wall-tertiary)) !important;
+  color: var(--wall-on-error) !important;
+  font-weight: 700 !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: 0 2px 12px var(--m3-error-20);
+}
+
+/* Switches / Toggles */
+div[class*="container_"][class*="checked_"],
+div[class*="switch_"][aria-checked="true"] {
+  background: var(--wall-primary) !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+}
+
+/* Sliders */
+div[class*="slider_"] div[class*="bar_"] {
+  background: var(--m3-surface-4) !important;
+  border-radius: var(--m3-radius-full) !important;
+  height: 6px !important;
+}
+
+div[class*="slider_"] div[class*="barFill_"] {
+  background: linear-gradient(90deg, var(--wall-primary), var(--wall-secondary)) !important;
+  box-shadow: 0 0 10px var(--m3-primary-65) !important;
+}
+
+div[class*="slider_"] div[class*="grabber_"] {
+  background: var(--m3-text-bright) !important;
+  border: 2px solid var(--wall-primary) !important;
+  border-radius: var(--m3-radius-full) !important;
+  box-shadow: 0 0 10px var(--wall-primary) !important;
+}
+
+/* Scoped Form Inputs & Dropdowns (No double borders on embedded search bars!) */
+input[class*="inputDefault_"],
+textarea[class*="inputDefault_"],
+div[class*="select_"] {
+  background: var(--m3-surface-1) !important;
+  border-radius: var(--m3-radius-s) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  color: var(--m3-text-bright) !important;
+  transition: border-color var(--m3-fast), box-shadow var(--m3-fast), background-color var(--m3-fast);
+}
+
+input[class*="inputDefault_"]:focus,
+textarea[class*="inputDefault_"]:focus,
+div[class*="select_"][class*="open_"] {
+  background: var(--m3-surface-2) !important;
+  border-color: var(--wall-primary) !important;
+  box-shadow: 0 0 0 1px var(--wall-primary), var(--gaming-glow-xs) !important;
+  outline: none !important;
+}
+
+/* ============================================================
+   17. VENCORD SPECIFIC ENHANCEMENTS
+============================================================ */
+
+/* Plugin & Theme Addon Cards */
+.vc-addon-card {
+  background: var(--m3-surface-2) !important;
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), var(--m3-top-sheen) !important;
+  transition: background-color var(--m3-med), border-color var(--m3-med), box-shadow var(--m3-med), transform var(--m3-med) !important;
+}
+
+.vc-addon-card:hover {
+  background: var(--m3-surface-3) !important;
+  border-color: var(--wall-primary) !important;
+  box-shadow: var(--gaming-glow-sm), 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+  transform: translateY(-2px);
+}
+
+/* Vencord Quick Action Cards & Settings Tabs */
+.vc-settings-quickActions-card {
+  background: var(--m3-surface-2) !important;
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+}
+
+.vc-settings-tab-bar-item {
+  border-radius: var(--m3-radius-full) !important;
+  padding: 6px 14px !important;
+}
+
+/* Vencord Notification Toasts */
+.vc-notification-root {
+  background: var(--m3-glass-heavy) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  border-radius: var(--m3-radius-l) !important;
+  border: 1px solid var(--wall-primary) !important;
+  box-shadow: var(--gaming-glow-sm), 0 14px 36px rgba(0, 0, 0, 0.88) !important;
+}
+
+.vc-notification-progressbar {
+  background: linear-gradient(90deg, var(--wall-primary), var(--wall-secondary)) !important;
+}
+
+/* Vencord ReadAllNotificationsButton Plugin */
+.vc-ranb-button {
+  background: var(--m3-surface-3) !important;
+  color: var(--m3-text-normal) !important;
+  border: 1px solid var(--m3-border-subtle) !important;
+  border-radius: var(--m3-radius-full) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  transition: background-color var(--m3-fast), border-color var(--m3-fast), color var(--m3-fast), box-shadow var(--m3-fast);
+}
+
+.vc-ranb-button:hover {
+  background: var(--wall-primary) !important;
+  color: var(--wall-on-primary) !important;
+  border-color: var(--m3-border-bright) !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+}
+
+/* ============================================================
+   18. AUTO-SUBTLE GAMING SCROLLBARS
+============================================================ */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--m3-primary-26) !important;
+  border-radius: var(--m3-radius-full) !important;
+  border: 1px solid transparent !important;
+  min-height: 36px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--wall-primary), var(--wall-secondary)) !important;
+  box-shadow: var(--gaming-glow-xs) !important;
+}
+
+/* ============================================================
+   19. ANIMATIONS & REDUCED MOTION ACCESSIBILITY
+============================================================ */
+@keyframes m3-rgb-slide {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes m3-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes m3-glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 6px var(--m3-primary-42);
+  }
+
+  50% {
+    box-shadow: 0 0 18px var(--m3-primary-65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
